@@ -1,48 +1,40 @@
 import 'package:flutter/material.dart';
+import '../Services/notesService.dart';
 import '../models/Note.dart';
 
 
 
-class ListViewScreen extends StatelessWidget {
-  final List<Note> notes;
-  final VoidCallback onAddNote;
-  final Function(String) onRemoveNote;
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-  const ListViewScreen({
-    super.key,
-    required this.notes,
-    required this.onAddNote,
-    required this.onRemoveNote,
-  });
+
+class ListViewScreen extends StatelessWidget {
+  final NotesService notesService;
+  const ListViewScreen({super.key, required this.notesService});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ListView'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
+        leading: BackButton(onPressed: () => context.pop()),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: onAddNote,
+            onPressed: notesService.addNote,
           ),
         ],
       ),
       body: ListView(
         children: [
-          for (int i = 0; i < notes.length; i++)
+          for (int i = 0; i < notesService.notes.length; i++)
             Card(
               margin: const EdgeInsets.all(8.0),
               child: ListTile(
-                leading: Text('${notes[i].number}'),
-                title: Text(notes[i].description),
+                leading: Text('${notesService.notes[i].number}'),
+                title: Text(notesService.notes[i].description),
                 onTap: () {
-                  onRemoveNote(notes[i].id);
+                  notesService.removeNote(notesService.notes[i].id);
                 },
               ),
             ),

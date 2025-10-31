@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_pr7/screens/HomeScreen.dart';
-
+import 'appRouter.dart';
+import 'Services/notesService.dart';
 
 void main() {
-  runApp(const MyApp());
+  final notesService = NotesService();
+  runApp(MyApp(notesService: notesService));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-  // This widget is the root of your application.
+  final NotesService notesService;
+  const MyApp({super.key, required this.notesService});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: '7 флаттер',
+    final router = buildRouter(notesService);
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      title: 'Notes App',
       theme: ThemeData(
-        // This is the theme of your application.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+        colorSchemeSeed: Colors.blue,
       ),
-      home: ColumnScreen(),
+      routerConfig: router,
     );
   }
 }

@@ -1,19 +1,15 @@
 
 import 'package:flutter/material.dart';
-import '../models/Note.dart';
-
+import '../Services/notesService.dart';
+import 'package:go_router/go_router.dart';
 
 
 class ListViewSeparatedScreen extends StatelessWidget {
-  final List<Note> notes;
-  final VoidCallback onAddNote;
-  final Function(String) onRemoveNote;
+  final NotesService notesService;
 
   const ListViewSeparatedScreen({
     super.key,
-    required this.notes,
-    required this.onAddNote,
-    required this.onRemoveNote,
+    required this.notesService,
   });
 
   @override
@@ -21,31 +17,26 @@ class ListViewSeparatedScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ListView.separated'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
+        leading: BackButton(onPressed: () => context.pop()),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: onAddNote,
+            onPressed: notesService.addNote,
           ),
         ],
       ),
       body: ListView.separated(
-        itemCount: notes.length,
+        itemCount: notesService.notes.length,
         separatorBuilder: (context, index) => const SizedBox(height: 8.0),
         itemBuilder: (context, index) {
-          final note = notes[index];
+          final note = notesService.notes[index];
           return Card(
             margin: const EdgeInsets.symmetric(horizontal: 8.0),
             child: ListTile(
               leading: Text('${note.number}'),
               title: Text(note.description),
               onTap: () {
-                onRemoveNote(note.id);
+                notesService.removeNote(note.id);
               },
             ),
           );

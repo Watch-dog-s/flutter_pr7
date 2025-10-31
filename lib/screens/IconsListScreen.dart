@@ -3,7 +3,14 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+import '../appRouter.dart';
 import 'AboutMe.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+
 
 
 class SettingsScreen extends StatefulWidget {
@@ -30,34 +37,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     'Язык интерфейса',
   ];
 
-  void _navigateToAboutMe(BuildContext context) {
-    Navigator.pushReplacement(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const AboutMeScreen(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          const begin = Offset(1.0, 0.0);
-          const end = Offset.zero;
-          const curve = Curves.easeInOut;
-
-          var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-          var offsetAnimation = animation.drive(tween);
-
-          return SlideTransition(
-            position: offsetAnimation,
-            child: child,
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 300),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Настройки'),
+        leading: BackButton(onPressed: () => context.pop()),
       ),
       body: Column(
         children: [
@@ -97,12 +82,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
           ),
-          // Кнопка перехода на экран AboutMeScreen
+          // Кнопка вертикального перехода на экран AboutMeScreen
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16.0),
             child: ElevatedButton.icon(
-              onPressed: () => _navigateToAboutMe(context),
+              onPressed: () {
+                // Вертикальный переход
+                context.push(Routes.about);
+              },
               icon: const Icon(Icons.person),
               label: const Text('О разработчике'),
               style: ElevatedButton.styleFrom(

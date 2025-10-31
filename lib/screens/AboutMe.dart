@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 
 
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
 class AboutMeScreen extends StatelessWidget {
   const AboutMeScreen({super.key});
 
@@ -10,7 +13,7 @@ class AboutMeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Контакты'),
-        // Кнопка назад появится автоматически
+        leading: BackButton(onPressed: () => context.pop()),
       ),
       body: const Padding(
         padding: EdgeInsets.all(16),
