@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_pr7/screens/column_screen.dart';
+import 'package:flutter_pr7/screens/HomeScreen.dart';
+
 
 void main() {
   runApp(const MyApp());

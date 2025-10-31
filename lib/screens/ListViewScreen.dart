@@ -3,7 +3,6 @@ import '../models/Note.dart';
 
 
 
-
 class ListViewScreen extends StatelessWidget {
   final List<Note> notes;
   final VoidCallback onAddNote;
@@ -21,13 +20,16 @@ class ListViewScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ListView'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 100.0),
-            child: IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: onAddNote,
-            ),
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: onAddNote,
           ),
         ],
       ),

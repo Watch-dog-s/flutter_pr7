@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 
+
 class AboutMeScreen extends StatelessWidget {
   const AboutMeScreen({super.key});
 
@@ -9,15 +10,23 @@ class AboutMeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Контакты'),
+        // Кнопка назад появится автоматически
       ),
       body: const Padding(
         padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Абдюханов Марат'),
-            Text('Главный разработчки'),
+            Text(
+              'Главный разработчик',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
             Text('Телефон: ............'),
+            SizedBox(height: 10),
+            Text('Email: developer@example.com'),
+            SizedBox(height: 10),
+            Text('GitHub: github.com/developer'),
           ],
         ),
       ),

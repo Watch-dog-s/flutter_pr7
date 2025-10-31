@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -32,6 +34,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Настройки'),
+        // Кнопка назад появится автоматически
       ),
       body: ListView.builder(
         itemCount: imageUrls.length,
@@ -40,13 +43,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
             child: Row(
               children: [
-                CachedNetworkImage(
-                  imageUrl: imageUrls[index],
+                Image.network(
+                  imageUrls[index],
                   width: 60,
                   height: 60,
-                  placeholder: (context, url) =>
-                  const Center(child: CircularProgressIndicator()),
-                  errorWidget: (context, url, error) =>
+                  errorBuilder: (context, error, stackTrace) =>
                   const Icon(Icons.error, color: Colors.red, size: 40),
                 ),
                 const SizedBox(width: 12),
