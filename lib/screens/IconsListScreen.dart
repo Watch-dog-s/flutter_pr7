@@ -88,8 +88,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.all(16.0),
             child: ElevatedButton.icon(
               onPressed: () {
-                // Вертикальный переход
-                context.push(Routes.about);
+
+                context.pushReplacement(Routes.about);
               },
               icon: const Icon(Icons.person),
               label: const Text('О разработчике'),
